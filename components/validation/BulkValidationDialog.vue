@@ -99,8 +99,14 @@
             field: 'plot_name',
             headerName: 'Ecke',
             pinned: 'left',
-            width: 95
+            width: 90
         },
+        // {
+        //     field: 'forest_status',
+        //     headerName: 'Waldentscheid',
+        //     pinned: 'left',
+        //     width: 150
+        // },
         {
             field: 'troop_name',
             headerName: 'Trupp',
@@ -345,7 +351,7 @@
 
         const headers = isStatisticsView.value
             ? ['Rang', 'Vorkommen', 'Plots', 'Typ', 'Code', 'Quelle', 'Beispiel']
-            : ['Trakt', 'Ecke', 'Trupp', 'Quelle', 'Level', 'Code', 'Fehlermeldung', 'Notiz', 'Pfad', 'Objekt'];
+            : ['Trakt', 'Ecke','Traktstatus','Waldentscheid', 'Begehbarkeit ', 'Trupp', 'Quelle', 'Level', 'Code', 'Fehlermeldung', 'Notiz', 'Pfad', 'Objekt'];
 
         const csvRows = isStatisticsView.value
             ? rows.map((row) => [
@@ -360,6 +366,9 @@
             : rows.map((row) => [
                 row.cluster_name,
                 row.plot_name,
+                row.cluster_status,
+                row.forest_status,
+                row.accessibility,
                 row.troop_name,
                 row.source,
                 row.severity,
@@ -398,7 +407,7 @@
 
             const { data, error } = await supabase
                 .from('records')
-                .select('id, plot_id, plot_name, cluster_id, cluster_name, responsible_troop, properties, previous_properties, schema_id_validated_by, validation_errors, plausibility_errors')
+                .select('id, plot_id, plot_name, cluster_id, cluster_name, responsible_troop, properties, previous_properties, schema_id_validated_by, validation_errors, plausibility_errors,properties->>forest_status,cluster->>cluster_status,properties->>accessibility')
                 .in(fieldName, batch);
 
             if (error) {
@@ -580,6 +589,9 @@ ${plausibilityTxt}
         const baseData = {
             cluster_name: record.cluster_name || '-',
             plot_name: record.plot_name || '-',
+            cluster_status: record.cluster_status || '-',
+            forest_status: record.forest_status || '-',
+            accessibility: record.accessibility || '-',
             troop_name: record.troop_name || '-'
         };
 
