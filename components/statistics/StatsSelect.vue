@@ -12,7 +12,8 @@ const availableStats = ref([
     "name": "1. Truppstatistiken",
     "stats": [
       { "name": "1. Abgabe von Ecken durch Trupp", "props": { "disabled": true } },
-      { "id": "PlotsDeliveredByTroopAndDate", "name": "1.1 nach Datum" },
+      { "id": "PlotsDeliveredByTroopAndDate", "name": "1.1.1 nach Datum" },
+      { "id": "PlotsDeliveredByTroopMemberAndDate", "name": "1.1.2 nach Datum und Truppmitglied" },
       { "name": "1.2 Leistung pro Inventurtrupp (abgegebene Traktecken)","props": { "disabled": true } },
       { "id": "PerformanceByTroopByMonth", "name": "1.2.1 pro Monat" },
       { "id": "PerformanceByTroopByWeek", "name": "1.2.2 pro Woche" },
