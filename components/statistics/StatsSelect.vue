@@ -14,6 +14,7 @@ const availableStats = ref([
       { "name": "1. Abgabe von Ecken durch Trupp", "props": { "disabled": true } },
       { "id": "PlotsDeliveredByTroopAndDate", "name": "1.1.1 nach Datum" },
       { "id": "PlotsDeliveredByTroopMemberAndDate", "name": "1.1.2 nach Datum und Truppmitglied" },
+      { "id": "PlotsRecordedByTroopMonthAndGnssDate", "name": "1.1.3 nach GNSS-Datum pro Monat" },
       { "name": "1.2 Leistung pro Inventurtrupp (abgegebene Traktecken)","props": { "disabled": true } },
       { "id": "PerformanceByTroopByMonth", "name": "1.2.1 pro Monat" },
       { "id": "PerformanceByTroopByWeek", "name": "1.2.2 pro Woche" },
@@ -38,7 +39,10 @@ const availableStats = ref([
       { "id": "ForestStatusChangeByTroop", "name": "2.3.2 Statistik zu geändertem Waldentscheid gegenüber der Vorgängerinventur nach Anzahl pro Trupp"},
       { "id": "ForestBoundariesUnchanged", "name": "2.4 Statistik zu übernommenen Bestandesgrenzen (42)" },
       { "id": "PlotsNotAccessibleDueToCalamities", "name": "2.6 Statistik zu nicht begehbaren Traktecken wegen Kalamitäten" },
-      { "id": "PlotsNotAccessibleDueToASP", "name": "2.7 Statistik zu nicht begehbaren Traktecken wegen ASP" }
+      { "id": "PlotsNotAccessibleDueToASP", "name": "2.7 Statistik zu nicht begehbaren Traktecken wegen ASP" },
+      { "id": "PlotsWithoutGnss", "name": "2.8 Statistik zu Traktecken ohne GNSS-Einmessung" },
+      { "id": "OverviewForestStatus", "name": "2.9 Überblick zu Waldentscheiden" },
+      { "id": "ListInvalidForestStatus", "name": "2.10 Plot-Liste zu unzulässigen Waldentscheiden" }
 /*      { "id": "s2", "name": "Stat2.2"},
       { "id": "s3", "name": "Stat2.3"}*/
     ]
