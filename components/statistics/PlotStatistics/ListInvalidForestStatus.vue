@@ -41,11 +41,12 @@ const gridApi = ref(null);
 const autoSizeStrategy = { type: 'fitGridWidth', defaultMinWidth: 5 };
 const MIN_GRID_HEIGHT = 200;
 const gridHeight = computed(() => {
-  const rowHeight = 25;
-  const maxRows = 50;
+  const rowHeight = 42;               // default ag‑grid row height (themeQuartz)
+  const headerFooterHeight = 96;       // header (~48px) + pagination bar (~48px)
+  const maxRows = 49;                 // max rows before pagination kicks in (displays 1 to 49)
   const rows = Math.min(tabledata.value?.length ?? 0, maxRows) || 1;
-  const height = rowHeight * rows;
-  return `${Math.max(height, MIN_GRID_HEIGHT)}px`;
+  const height = rowHeight * rows + headerFooterHeight;
+  return `${Math.max(height, MIN_GRID_HEIGHT)}px`;   // enforce min height
 });
 
 // Formatierungs-Maps

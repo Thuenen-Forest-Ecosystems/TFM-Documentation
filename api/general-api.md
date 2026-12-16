@@ -9,6 +9,10 @@
 
 This API provides access to the Thünen Institute's data. The API is based on the [PostgREST](https://docs.postgrest.org/en/v12/) specification and is designed to be RESTful. The API is versioned and the current version is `v1`.
 
+::: tip Data and software licenses
+The data provided by the API is licensed by Thünen Institute under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). More information at [bwi.info](https://bwi.info/Download/en/).
+:::
+
 ## Endpoint
 
 The base URL for the API is `{{ url }}/rest/v1/`. All requests should start with this URL.

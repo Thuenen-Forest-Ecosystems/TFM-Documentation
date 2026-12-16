@@ -36,6 +36,10 @@ The API is the easiest way to access the data. You can access the  RESTful API w
 API Requests are limited by time and the amount of data that can be retrieved in a single request. The API should only be used for filtered queries and not for bulk data extraction.
 :::
 
+::: tip Data and software licenses
+The data provided by the API is licensed by Thünen Institute under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). More information at [bwi.info](https://bwi.info/Download/en/).
+:::
+
 ::: tip Update (2026/04/20)
 Derived data for the inventory cycle 2022 is now available in the schema "derived_tmp".
 :::
